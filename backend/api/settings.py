@@ -5,7 +5,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 
-PROJECT_NAME="Dummy Back-End"
+PROJECT_NAME="DummyApp Backend"
 
 CLEAR_DB=False
 POSTGRES_HOST=os.environ.get("POSTGRES_HOST")

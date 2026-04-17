@@ -40,6 +40,27 @@ services:
     networks:
       - dummyapp_net
 
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: dummyapp_frontend
+    env_file: ./.env
+    environment:
+      - VITE_API_BASE_URL=${VITE_API_BASE_URL}
+    command: >
+      sh -c "npm run dev -- --host 0.0.0.0 --port ${FRONTEND_PORT}"
+    ports:
+      - "${FRONTEND_PORT}:${FRONTEND_PORT}"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    depends_on:
+      backend:
+        condition: service_started
+    networks:
+      - dummyapp_net
+
 networks:
   dummyapp_net:
     driver: bridge

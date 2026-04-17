@@ -42,6 +42,7 @@ async def import_users_from_dummyjson(
 
     for source_user in users:
         user_data = UserCreate(
+            id=source_user.get("id"),
             first_name=source_user.get("firstName", ""),
             last_name=source_user.get("lastName", ""),
             email=source_user.get("email", ""),
@@ -74,6 +75,7 @@ async def import_posts_from_dummyjson(
             continue
 
         post_data = PostCreate(
+            id=source_post.get("id"),
             user_id=user_id,
             title=source_post.get("title", ""),
             body=source_post.get("body", ""),

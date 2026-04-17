@@ -1,11 +1,9 @@
 import type {
   ImportResponse,
   Post,
-  PostCreatePayload,
   PostUpdatePayload,
   SortOrder,
   User,
-  UserCreatePayload,
   UserUpdatePayload
 } from "../types";
 
@@ -56,13 +54,6 @@ export async function getUsers(sortBy: string, order: SortOrder): Promise<User[]
   return request(`/users?limit=100&sort_by=${sortBy}&order=${order}`);
 }
 
-export async function createUser(payload: UserCreatePayload): Promise<User> {
-  return request("/users", {
-    method: "POST",
-    body: JSON.stringify(payload)
-  });
-}
-
 export async function updateUser(userId: number, payload: UserUpdatePayload): Promise<User> {
   return request(`/users/${userId}`, {
     method: "PATCH",
@@ -76,13 +67,6 @@ export async function deleteUser(userId: number): Promise<void> {
 
 export async function getPosts(sortBy: string, order: SortOrder): Promise<Post[]> {
   return request(`/posts?limit=100&sort_by=${sortBy}&order=${order}`);
-}
-
-export async function createPost(payload: PostCreatePayload): Promise<Post> {
-  return request("/posts", {
-    method: "POST",
-    body: JSON.stringify(payload)
-  });
 }
 
 export async function updatePost(postId: number, payload: PostUpdatePayload): Promise<Post> {

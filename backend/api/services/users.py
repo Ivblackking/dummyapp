@@ -1,7 +1,7 @@
-from sqlalchemy import asc, desc, select
+from sqlalchemy import asc, delete, desc, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from api.models import User
+from api.models import Post, User
 from api.schemas.users import UserCreate, UserUpdate
 
 
@@ -54,5 +54,6 @@ async def update_user(db: AsyncSession, user: User, user_data: UserUpdate) -> Us
 
 
 async def delete_user(db: AsyncSession, user: User) -> None:
+    await db.execute(delete(Post).where(Post.user_id == user.id))
     await db.delete(user)
     await db.commit()

@@ -1,16 +1,11 @@
-import type { FormEvent } from "react";
 import { useEffect, useState } from "react";
 import ErrorAlert from "../components/common/ErrorAlert";
 import LoadingText from "../components/common/LoadingText";
 import SectionCard from "../components/common/SectionCard";
 import ManageToolbar from "../components/manage/ManageToolbar";
-import PostCreateForm from "../components/manage/PostCreateForm";
 import PostsTable from "../components/manage/PostsTable";
-import UserCreateForm from "../components/manage/UserCreateForm";
 import UsersTable from "../components/manage/UsersTable";
 import {
-  createPost,
-  createUser,
   deletePost,
   deleteUser,
   getPosts,
@@ -27,23 +22,6 @@ import type {
   UserSortField
 } from "../types";
 
-interface UserFormState {
-  first_name: string;
-  last_name: string;
-  email: string;
-  age: string;
-}
-
-interface PostFormState {
-  user_id: string;
-  title: string;
-  body: string;
-  views: string;
-  likes: string;
-  dislikes: string;
-  tags: string;
-}
-
 export default function ManagePage() {
   const [tab, setTab] = useState<ManageTab>("users");
   const [order, setOrder] = useState<SortOrder>("asc");
@@ -55,22 +33,6 @@ export default function ManagePage() {
   const [error, setError] = useState<string | null>(null);
   const [editingUserId, setEditingUserId] = useState<number | null>(null);
   const [editingPostId, setEditingPostId] = useState<number | null>(null);
-
-  const [newUser, setNewUser] = useState<UserFormState>({
-    first_name: "",
-    last_name: "",
-    email: "",
-    age: ""
-  });
-  const [newPost, setNewPost] = useState<PostFormState>({
-    user_id: "",
-    title: "",
-    body: "",
-    views: "0",
-    likes: "0",
-    dislikes: "0",
-    tags: ""
-  });
 
   const loadUsers = async () => {
     setLoading(true);
@@ -105,54 +67,6 @@ export default function ManagePage() {
       void loadPosts();
     }
   }, [tab, order, userSortBy, postSortBy]);
-
-  const handleCreateUser = async (event: FormEvent) => {
-    event.preventDefault();
-    setError(null);
-    try {
-      await createUser({
-        first_name: newUser.first_name.trim(),
-        last_name: newUser.last_name.trim(),
-        email: newUser.email.trim(),
-        age: newUser.age ? Number(newUser.age) : null
-      });
-      setNewUser({ first_name: "", last_name: "", email: "", age: "" });
-      await loadUsers();
-    } catch (requestError) {
-      setError(requestError instanceof Error ? requestError.message : "Failed to create user");
-    }
-  };
-
-  const handleCreatePost = async (event: FormEvent) => {
-    event.preventDefault();
-    setError(null);
-    try {
-      await createPost({
-        user_id: Number(newPost.user_id),
-        title: newPost.title.trim(),
-        body: newPost.body.trim(),
-        views: Number(newPost.views),
-        likes: Number(newPost.likes),
-        dislikes: Number(newPost.dislikes),
-        tags: newPost.tags
-          .split(",")
-          .map((tag) => tag.trim())
-          .filter(Boolean)
-      });
-      setNewPost({
-        user_id: "",
-        title: "",
-        body: "",
-        views: "0",
-        likes: "0",
-        dislikes: "0",
-        tags: ""
-      });
-      await loadPosts();
-    } catch (requestError) {
-      setError(requestError instanceof Error ? requestError.message : "Failed to create post");
-    }
-  };
 
   const handleUserFieldChange = (
     userId: number,
@@ -233,7 +147,7 @@ export default function ManagePage() {
     <section className="space-y-6">
       <SectionCard
         title="Manage stored data"
-        description="View, sort, edit, delete, and create users/posts from PostgreSQL through your FastAPI backend."
+        description="View, sort, edit, and delete users/posts from PostgreSQL through your FastAPI backend."
       />
 
       <SectionCard className="p-4">
@@ -251,7 +165,6 @@ export default function ManagePage() {
 
       {tab === "users" ? (
         <div className="space-y-4">
-          <UserCreateForm values={newUser} onChange={setNewUser} onSubmit={handleCreateUser} />
           <UsersTable
             users={users}
             editingUserId={editingUserId}
@@ -263,7 +176,6 @@ export default function ManagePage() {
         </div>
       ) : (
         <div className="space-y-4">
-          <PostCreateForm values={newPost} onChange={setNewPost} onSubmit={handleCreatePost} />
           <PostsTable
             posts={posts}
             editingPostId={editingPostId}

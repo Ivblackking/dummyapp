@@ -2,13 +2,13 @@ from pydantic import BaseModel, EmailStr
 
 
 class UserBase(BaseModel):
+    id: int
     first_name: str
     last_name: str
     email: EmailStr
 
 
 class UserRead(UserBase):
-    id: int
     age: int
 
 

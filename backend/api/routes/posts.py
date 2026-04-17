@@ -4,14 +4,12 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from api.database import get_db
 from api.services.posts import (
     ALLOWED_POST_SORT_FIELDS,
-    create_post,
     delete_post,
     get_post_by_id,
     get_posts,
     update_post,
 )
-from api.services.users import get_user_by_id
-from api.schemas.posts import PostCreate, PostRead, PostUpdate
+from api.schemas.posts import PostRead, PostUpdate
 from api.services.dummyjson import import_posts_from_dummyjson
 
 
@@ -41,17 +39,6 @@ async def get_post(post_id: int, db: AsyncSession = Depends(get_db)):
     if post is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Post not found")
     return post
-
-
-@router.post("", response_model=PostRead, status_code=status.HTTP_201_CREATED)
-async def create_post_endpoint(post_data: PostCreate, db: AsyncSession = Depends(get_db)):
-    user = await get_user_by_id(db, post_data.user_id)
-    if user is None:
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="User does not exist for provided user_id",
-        )
-    return await create_post(db, post_data)
 
 
 @router.patch("/{post_id}", response_model=PostRead)

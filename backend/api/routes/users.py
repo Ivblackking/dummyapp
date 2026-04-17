@@ -4,14 +4,13 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from api.database import get_db
 from api.services.users import (
     ALLOWED_USER_SORT_FIELDS,
-    create_user,
     delete_user,
     get_user_by_email,
     get_user_by_id,
     get_users,
     update_user,
 )
-from api.schemas.users import UserCreate, UserRead, UserUpdate
+from api.schemas.users import UserRead, UserUpdate
 from api.services.dummyjson import import_users_from_dummyjson
 
 
@@ -41,17 +40,6 @@ async def get_user(user_id: int, db: AsyncSession = Depends(get_db)):
     if user is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="User not found")
     return user
-
-
-@router.post("", response_model=UserRead, status_code=status.HTTP_201_CREATED)
-async def create_user_endpoint(user_in: UserCreate, db: AsyncSession = Depends(get_db)):
-    existing_user = await get_user_by_email(db, user_in.email)
-    if existing_user:
-        raise HTTPException(
-            status_code=status.HTTP_409_CONFLICT,
-            detail="User with this email already exists",
-        )
-    return await create_user(db, user_in)
 
 
 @router.patch("/{user_id}", response_model=UserRead)

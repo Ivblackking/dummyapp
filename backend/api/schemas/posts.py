@@ -2,13 +2,13 @@ from pydantic import BaseModel
 
 
 class PostBase(BaseModel):
+    id: int
     user_id: int
     title: str
     body: str
    
 
 class PostRead(PostBase):
-    id: int
     views: int
     likes: int
     dislikes: int

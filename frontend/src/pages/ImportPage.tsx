@@ -21,6 +21,7 @@ export default function ImportPage() {
   const [postImportResult, setPostImportResult] = useState<ImportResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [limit, setLimit] = useState(30);
+  const [skip, setSkip] = useState(0);
 
   const isBusy = useMemo(
     () => loadingPreview || importingUsers || importingPosts,
@@ -31,7 +32,7 @@ export default function ImportPage() {
     setLoadingPreview(true);
     setError(null);
     try {
-      const [users, posts] = await Promise.all([fetchDummyUsers(limit, 0), fetchDummyPosts(limit, 0)]);
+      const [users, posts] = await Promise.all([fetchDummyUsers(limit, skip), fetchDummyPosts(limit, skip)]);
       setPreview({
         usersCount: users.users.length,
         postsCount: posts.posts.length
@@ -47,7 +48,7 @@ export default function ImportPage() {
     setImportingUsers(true);
     setError(null);
     try {
-      const response = await importUsers(limit, 0);
+      const response = await importUsers(limit, skip);
       setUserImportResult(response);
     } catch (requestError) {
       setError(requestError instanceof Error ? requestError.message : "Failed to import users");
@@ -60,7 +61,7 @@ export default function ImportPage() {
     setImportingPosts(true);
     setError(null);
     try {
-      const response = await importPosts(limit, 0);
+      const response = await importPosts(limit, skip);
       setPostImportResult(response);
     } catch (requestError) {
       setError(requestError instanceof Error ? requestError.message : "Failed to import posts");
@@ -79,8 +80,10 @@ export default function ImportPage() {
       <SectionCard>
         <ImportControls
           limit={limit}
+          skip={skip}
           isBusy={isBusy}
           onLimitChange={setLimit}
+          onSkipChange={setSkip}
           onPreview={handlePreview}
           onImportUsers={handleImportUsers}
           onImportPosts={handleImportPosts}

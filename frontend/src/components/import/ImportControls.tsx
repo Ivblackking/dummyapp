@@ -7,6 +7,7 @@ interface ImportControlsProps {
   onPreview: () => void;
   onImportUsers: () => void;
   onImportPosts: () => void;
+  onClearDb: () => void;
 }
 
 export default function ImportControls({
@@ -17,7 +18,8 @@ export default function ImportControls({
   onSkipChange,
   onPreview,
   onImportUsers,
-  onImportPosts
+  onImportPosts,
+  onClearDb
 }: ImportControlsProps) {
   return (
     <>
@@ -75,6 +77,14 @@ export default function ImportControls({
           disabled={isBusy}
         >
           Import posts
+        </button>
+        <button
+          type="button"
+          className="rounded-md bg-rose-600 px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
+          onClick={onClearDb}
+          disabled={isBusy}
+        >
+          Clear DB
         </button>
       </div>
     </>

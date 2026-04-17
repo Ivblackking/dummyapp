@@ -5,6 +5,7 @@ import ImportControls from "../components/import/ImportControls";
 import ImportResultsSummary from "../components/import/ImportResultsSummary";
 import PreviewSummary from "../components/import/PreviewSummary";
 import {
+  clearDatabase,
   fetchDummyPosts,
   fetchDummyUsers,
   importPosts,
@@ -16,6 +17,7 @@ export default function ImportPage() {
   const [loadingPreview, setLoadingPreview] = useState(false);
   const [importingUsers, setImportingUsers] = useState(false);
   const [importingPosts, setImportingPosts] = useState(false);
+  const [clearingDb, setClearingDb] = useState(false);
   const [preview, setPreview] = useState<ImportPreview | null>(null);
   const [userImportResult, setUserImportResult] = useState<ImportResponse | null>(null);
   const [postImportResult, setPostImportResult] = useState<ImportResponse | null>(null);
@@ -24,8 +26,8 @@ export default function ImportPage() {
   const [skip, setSkip] = useState(0);
 
   const isBusy = useMemo(
-    () => loadingPreview || importingUsers || importingPosts,
-    [loadingPreview, importingUsers, importingPosts]
+    () => loadingPreview || importingUsers || importingPosts || clearingDb,
+    [loadingPreview, importingUsers, importingPosts, clearingDb]
   );
 
   const handlePreview = async () => {
@@ -70,6 +72,26 @@ export default function ImportPage() {
     }
   };
 
+  const handleClearDb = async () => {
+    const userConfirmed = window.confirm("Clear all users and posts from database?");
+    if (!userConfirmed) {
+      return;
+    }
+
+    setClearingDb(true);
+    setError(null);
+    try {
+      await clearDatabase();
+      setPreview(null);
+      setUserImportResult(null);
+      setPostImportResult(null);
+    } catch (requestError) {
+      setError(requestError instanceof Error ? requestError.message : "Failed to clear database");
+    } finally {
+      setClearingDb(false);
+    }
+  };
+
   return (
     <section className="space-y-6">
       <SectionCard
@@ -87,6 +109,7 @@ export default function ImportPage() {
           onPreview={handlePreview}
           onImportUsers={handleImportUsers}
           onImportPosts={handleImportPosts}
+          onClearDb={handleClearDb}
         />
       </SectionCard>
 

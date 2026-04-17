@@ -7,6 +7,7 @@ from api import settings
 from api.database import init_db
 
 from api.routes.dummyjson import router as dummyjson_router
+from api.routes.maintenance import router as maintenance_router
 from api.routes.users import router as users_router
 from api.routes.posts import router as posts_router
 
@@ -30,6 +31,7 @@ app.add_middleware(
 app.include_router(users_router, tags=["Users"])
 app.include_router(posts_router, tags=["Posts"])
 app.include_router(dummyjson_router, tags=["DummyJSON"])
+app.include_router(maintenance_router, tags=["Maintenance"])
 
 
 @app.get("/", tags=["Root"])

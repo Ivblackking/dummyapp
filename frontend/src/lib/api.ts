@@ -48,6 +48,10 @@ export async function importPosts(limit = 30, skip = 0): Promise<ImportResponse>
   return request(`/posts/import/dummyjson?limit=${limit}&skip=${skip}`, { method: "POST" });
 }
 
+export async function clearDatabase(): Promise<{ users_deleted: number; posts_deleted: number }> {
+  return request("/maintenance/clear-db", { method: "DELETE" });
+}
+
 export async function getUsers(sortBy: string, order: SortOrder): Promise<User[]> {
   return request(`/users?limit=100&sort_by=${sortBy}&order=${order}`);
 }

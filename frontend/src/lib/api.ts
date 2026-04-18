@@ -50,8 +50,8 @@ export async function clearDatabase(): Promise<{ users_deleted: number; posts_de
   return request("/maintenance/clear-db", { method: "DELETE" });
 }
 
-export async function getUsers(sortBy: string, order: SortOrder): Promise<User[]> {
-  return request(`/users?limit=100&sort_by=${sortBy}&order=${order}`);
+export async function getUsers(sortBy: string, order: SortOrder, limit = 100): Promise<User[]> {
+  return request(`/users?limit=${limit}&sort_by=${sortBy}&order=${order}`);
 }
 
 export async function updateUser(userId: number, payload: UserUpdatePayload): Promise<User> {
@@ -65,8 +65,8 @@ export async function deleteUser(userId: number): Promise<void> {
   await request(`/users/${userId}`, { method: "DELETE" });
 }
 
-export async function getPosts(sortBy: string, order: SortOrder): Promise<Post[]> {
-  return request(`/posts?limit=100&sort_by=${sortBy}&order=${order}`);
+export async function getPosts(sortBy: string, order: SortOrder, limit = 100): Promise<Post[]> {
+  return request(`/posts?limit=${limit}&sort_by=${sortBy}&order=${order}`);
 }
 
 export async function updatePost(postId: number, payload: PostUpdatePayload): Promise<Post> {

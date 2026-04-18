@@ -6,10 +6,12 @@ const postSortFields: PostSortField[] = ["id", "title", "views"];
 interface ManageToolbarProps {
   tab: ManageTab;
   order: SortOrder;
+  limit: number;
   userSortBy: UserSortField;
   postSortBy: PostSortField;
   onTabChange: (tab: ManageTab) => void;
   onOrderChange: (order: SortOrder) => void;
+  onLimitChange: (limit: number) => void;
   onUserSortChange: (sortBy: UserSortField) => void;
   onPostSortChange: (sortBy: PostSortField) => void;
 }
@@ -17,10 +19,12 @@ interface ManageToolbarProps {
 export default function ManageToolbar({
   tab,
   order,
+  limit,
   userSortBy,
   postSortBy,
   onTabChange,
   onOrderChange,
+  onLimitChange,
   onUserSortChange,
   onPostSortChange
 }: ManageToolbarProps) {
@@ -65,6 +69,21 @@ export default function ManageToolbar({
           </option>
         ))}
       </select>
+
+      <input
+        type="number"
+        min={1}
+        max={300}
+        className="w-24 rounded-md border border-slate-300 px-3 py-2 text-sm"
+        value={limit}
+        onChange={(event) => {
+          const nextValue = Number(event.target.value);
+          if (Number.isNaN(nextValue)) {
+            return;
+          }
+          onLimitChange(nextValue);
+        }}
+      />
 
       <select
         className="rounded-md border border-slate-300 px-3 py-2 text-sm"

@@ -25,6 +25,7 @@ import type {
 export default function ManagePage() {
   const [tab, setTab] = useState<ManageTab>("users");
   const [order, setOrder] = useState<SortOrder>("asc");
+  const [limit, setLimit] = useState(100);
   const [userSortBy, setUserSortBy] = useState<UserSortField>("id");
   const [postSortBy, setPostSortBy] = useState<PostSortField>("id");
   const [users, setUsers] = useState<User[]>([]);
@@ -34,11 +35,16 @@ export default function ManagePage() {
   const [editingUserId, setEditingUserId] = useState<number | null>(null);
   const [editingPostId, setEditingPostId] = useState<number | null>(null);
 
+  const handleLimitChange = (nextLimit: number) => {
+    const boundedLimit = Math.min(300, Math.max(1, nextLimit));
+    setLimit(boundedLimit);
+  };
+
   const loadUsers = async () => {
     setLoading(true);
     setError(null);
     try {
-      const usersData = await getUsers(userSortBy, order);
+      const usersData = await getUsers(userSortBy, order, limit);
       setUsers(usersData);
     } catch (requestError) {
       setError(requestError instanceof Error ? requestError.message : "Failed to load users");
@@ -51,7 +57,7 @@ export default function ManagePage() {
     setLoading(true);
     setError(null);
     try {
-      const postsData = await getPosts(postSortBy, order);
+      const postsData = await getPosts(postSortBy, order, limit);
       setPosts(postsData);
     } catch (requestError) {
       setError(requestError instanceof Error ? requestError.message : "Failed to load posts");
@@ -66,7 +72,7 @@ export default function ManagePage() {
     } else {
       void loadPosts();
     }
-  }, [tab, order, userSortBy, postSortBy]);
+  }, [tab, order, userSortBy, postSortBy, limit]);
 
   const handleUserFieldChange = (
     userId: number,
@@ -154,10 +160,12 @@ export default function ManagePage() {
         <ManageToolbar
           tab={tab}
           order={order}
+          limit={limit}
           userSortBy={userSortBy}
           postSortBy={postSortBy}
           onTabChange={setTab}
           onOrderChange={setOrder}
+          onLimitChange={handleLimitChange}
           onUserSortChange={setUserSortBy}
           onPostSortChange={setPostSortBy}
         />

@@ -1,9 +1,7 @@
 interface ImportControlsProps {
   limit: number;
-  skip: number;
   isBusy: boolean;
   onLimitChange: (value: number) => void;
-  onSkipChange: (value: number) => void;
   onPreview: () => void;
   onImportUsers: () => void;
   onImportPosts: () => void;
@@ -12,10 +10,8 @@ interface ImportControlsProps {
 
 export default function ImportControls({
   limit,
-  skip,
   isBusy,
   onLimitChange,
-  onSkipChange,
   onPreview,
   onImportUsers,
   onImportPosts,
@@ -23,36 +19,18 @@ export default function ImportControls({
 }: ImportControlsProps) {
   return (
     <>
-      <div className="flex flex-wrap gap-4">
-        <div>
-          <label className="mb-2 block text-sm font-medium text-slate-700" htmlFor="limit">
-            Records limit
-          </label>
-          <input
-            id="limit"
-            type="number"
-            min={1}
-            max={100}
-            className="w-40 rounded-md border border-slate-300 px-3 py-2 text-sm"
-            value={limit}
-            onChange={(event) => onLimitChange(Number(event.target.value))}
-          />
-        </div>
-
-        <div>
-          <label className="mb-2 block text-sm font-medium text-slate-700" htmlFor="skip">
-            Skip
-          </label>
-          <input
-            id="skip"
-            type="number"
-            min={0}
-            className="w-40 rounded-md border border-slate-300 px-3 py-2 text-sm"
-            value={skip}
-            onChange={(event) => onSkipChange(Number(event.target.value))}
-          />
-        </div>
-      </div>
+      <label className="mb-2 block text-sm font-medium text-slate-700" htmlFor="limit">
+        Records limit
+      </label>
+      <input
+        id="limit"
+        type="number"
+        min={1}
+        max={300}
+        className="w-40 rounded-md border border-slate-300 px-3 py-2 text-sm"
+        value={limit}
+        onChange={(event) => onLimitChange(Number(event.target.value))}
+      />
       <div className="mt-4 flex flex-wrap gap-3">
         <button
           type="button"

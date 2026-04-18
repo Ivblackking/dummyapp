@@ -19,7 +19,7 @@ router = APIRouter(prefix="/posts")
 @router.get("", response_model=list[PostRead])
 async def posts_list(
     skip: int = Query(default=0, ge=0),
-    limit: int = Query(default=20, ge=1, le=100),
+    limit: int = Query(default=20, ge=1, le=300),
     sort_by: str = Query(default="id"),
     order: str = Query(default="asc", pattern="^(asc|desc)$"),
     db: AsyncSession = Depends(get_db),
@@ -64,7 +64,7 @@ async def delete_post_endpoint(post_id: int, db: AsyncSession = Depends(get_db))
 
 @router.post("/import/dummyjson")
 async def import_posts(
-    limit: int = Query(default=30, ge=1, le=100),
+    limit: int = Query(default=30, ge=1, le=300),
     skip: int = Query(default=0, ge=0),
     db: AsyncSession = Depends(get_db),
 ) -> dict[str, int]:

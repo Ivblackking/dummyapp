@@ -20,7 +20,7 @@ router = APIRouter(prefix="/users")
 @router.get("", response_model=list[UserRead])
 async def list_users(
     skip: int = Query(default=0, ge=0),
-    limit: int = Query(default=20, ge=1, le=100),
+    limit: int = Query(default=20, ge=1, le=300),
     sort_by: str = Query(default="id"),
     order: str = Query(default="asc", pattern="^(asc|desc)$"),
     db: AsyncSession = Depends(get_db),
@@ -72,7 +72,7 @@ async def delete_user_endpoint(user_id: int, db: AsyncSession = Depends(get_db))
 
 @router.post("/import/dummyjson")
 async def import_users_endpoint(
-    limit: int = Query(default=30, ge=1, le=100),
+    limit: int = Query(default=30, ge=1, le=300),
     skip: int = Query(default=0, ge=0),
     db: AsyncSession = Depends(get_db),
 ) -> dict[str, int]:
